@@ -1,0 +1,1 @@
+const supabaseClient = window.supabase.createClient('https://drhcebkbspmfmlrtsasq.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyaGNlYmtic3BtZm1scnRzYXNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEyMDY1NTcsImV4cCI6MjA4Njc4MjU1N30._CNGzmJr1J5CV90X_SAyWrqV_iWheZETHHnSwHc5Beg');

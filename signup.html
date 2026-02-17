@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignUp</title>
+  <link rel="stylesheet" href="loginSignup.css">
+</head>
+<body>
+  <form class="container">
+    <h2> SignUp Page</h2>
+    <div>Enter the full name</div>
+    <input type="text" class="input1" required>
+    <div>Enter the email</div>
+    <input type="email" class="input2" required>
+    <div>set Password</div>
+    <input type="password" class="input3" minlength="8" required>
+    <button class="SignUp">SignUP</button>
+    <div class="error"></div>
+    <div>Already registered? <a href="login.html">Login</a></div>
+  </form> 
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>

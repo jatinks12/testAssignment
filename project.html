@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>project</title>
+ <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <div class="header">
+    <div class="headerTitle">Project heading</div>
+    <div class="header-actions">
+    <button class="btn dashboard">Dashboard</button>
+    <button class="btn logout">Logout</button>
+    </div>
+  </div>
+ <div class="container">
+  <div class="input-group">
+    <label class="input-label">Enter the title</label>
+    <input type="text" class="task-input" placeholder="Enter title">
+    <button class="add-btn">Add Task</button>
+  </div>
+  <div class="errorMsg"></div>
+</div>
+  <div class="filter">
+    <button class="allBtn">all</button>
+    <button class="completedBtn">completed tasks</button>
+    <button class="pendingBtn">pending tasks</button>
+  </div>
+
+
+  <div class="lists">
+  </div>
+ <div class="data">
+  <div class="data-card total">
+    <div class="data-number  totalTask"></div>
+    <div class="data-label">Total Tasks</div>
+  </div>
+
+  <div class="data-card completed">
+    <div class="data-number completedTask"></div>
+    <div class="data-label">Completed</div>
+  </div>
+
+  <div class="data-card percent">
+    <div class="data-number taskpercent"></div>
+    <div class="data-label">Completion</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="project.js"></script>
+</body>
+</html>
