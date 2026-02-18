@@ -32,12 +32,13 @@ async function uploadList() {
       name: input1.value,
       user_id: user.id,
     },
-  ]);
+  ]).select();
 
-  if (!error) {
-    alert("updated successfully ");
-    div1.innerHTML="";
-    renderList();
+  if (!error && data && data.length>0) {
+    const newdiv = createList(data[0]);
+    div1.appendChild(newdiv);
+    input1.value="";
+   
   } else {
     alert("error");
     console.log("error: " + error);
@@ -83,7 +84,13 @@ async function renderList(){
   const {data}= await supabaseClient.from("Projects").select('*').eq('user_id',user.id);
   
   for(let key of data){
-   const div2 = document.createElement('div');
+  
+   div1.appendChild(createList(key));
+  }
+   input1.value="";
+}
+function createList(key){
+ const div2 = document.createElement('div');
    div2.className="list-item";
    const div3 =document.createElement('div');
    div3.className="task-title";
@@ -95,8 +102,8 @@ async function renderList(){
    deleteBtn.onclick=async()=>{
      const {data,err}=await supabaseClient.from("Projects").delete().eq('id',key.id);
      if(!err){
-      div1.innerHTML="";
-      renderList();
+      div2.remove();
+    
      }else{
       alert('unable to delete : '+ key.name);
       console.log(err);
@@ -114,10 +121,9 @@ async function renderList(){
 
    div2.appendChild(div3);
    div2.appendChild(deleteBtn);
-   div1.appendChild(div2);
-  }
-   input1.value="";
+   return div2;
 }
+
 renderList();
 loadUser();
  

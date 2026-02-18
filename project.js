@@ -39,8 +39,11 @@ async function uploadList(){
    if(error){
     alert("unable to get the user please re login");
       window.location.replace('login.html');
+      return;
    }
+
    const {data:titles,e}=await supabaseClient.from('tasks').select('*').eq('title',title.value.trim()).eq('user_id',user.id).eq('project_id',projId);
+
    if(titles.length>0){
     errorMsg.classList.add('show');
     errorMsg.textContent="title already exist";
@@ -51,10 +54,12 @@ async function uploadList(){
     title:title.value.trim(),
     project_id: projId,
     user_id:user.id,
-   }])
-   if(!err){
- 
-     renderList();
+   }]).select();
+   if(!err && data && data.length>0){
+    const newdiv = createList(data[0]);
+    div1.appendChild(newdiv);
+    updateTaskUi({total:1,completed:0});
+    title.value=""; 
    }
    else{
     alert("error in adding the task");
@@ -80,6 +85,14 @@ async function renderList(){
     if(key.is_connected==true){
       count++;
     }
+
+   div1.appendChild(createList(key));
+  }
+  completedTask.textContent=count;
+  Taskpercent.textContent=`${(count*100)/data.length}%`;
+  title.value="";
+}
+ function createList(key){
    const div2 = document.createElement('div');
    div2.className="list-item";
    const inputcheck = document.createElement('input');
@@ -96,8 +109,10 @@ async function renderList(){
    deleteBtn.onclick=async()=>{
      const {data,err}=await supabaseClient.from("tasks").delete().eq('id',key.id).eq('project_id',projId);
      if(!err){
-      div1.innerHTML="";
-      await renderList();
+    const completed = inputcheck.checked;
+     div2.remove(); 
+    updateTaskUi({total:-1,completed:completed?-1:0});
+     
      }else{
       alert('unable to delete : '+ key.name);
       console.log(err);
@@ -108,9 +123,11 @@ async function renderList(){
      
     let check = inputcheck.checked;
     const {data,error} = await supabaseClient.from("tasks").update({is_connected:check}).eq('id',key.id).eq('project_id',projId);
-    await renderList();
+    
     if(error){
-     inputcheck.value=false;
+     inputcheck.value=!check;
+    }else{
+      updateTaskUi({total:0,completed:check?1:-1});
     }
    }
    div3.addEventListener('dblclick',()=>{
@@ -118,13 +135,17 @@ async function renderList(){
    div2.appendChild(inputcheck);
    div2.appendChild(div3);
    div2.appendChild(deleteBtn);
-   div1.appendChild(div2);
-  }
-  completedTask.textContent=count;
-  Taskpercent.textContent=`${(count*100)/data.length}%`;
-  title.value="";
-}
- 
+   return div2;
+ }
+
+ function updateTaskUi(obj = { total:0 ,completed:0}){
+  const total = parseInt(totalTask.textContent||'0') + obj.total;
+  const completed = parseInt(completedTask.textContent || '0')+obj.completed;
+
+  totalTask.textContent=total;
+  completedTask.textContent=completed;
+  Taskpercent.textContent=`${(completed*100)/total}%`;
+ }
 
 async function loadUser() {
   const { data: { user }, error } = await supabaseClient.auth.getUser();
@@ -153,4 +174,4 @@ logout.onclick=async()=>{
 }
 
 loadUser();
-renderList();
+renderList(); 
